@@ -33,8 +33,7 @@
       color: var(--text);
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       min-height: 100vh;
-      line-height: 1.45;
-      padding-bottom: 96px;
+      line-height: 1.5;
       overflow-x: hidden;
     }
 
@@ -64,7 +63,7 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(18, 16, 26, 0.9);
+      background: rgba(18, 16, 26, 0.92);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
@@ -86,6 +85,18 @@
       -webkit-text-fill-color: transparent;
     }
 
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
     .cart-btn {
       display: inline-flex;
       align-items: center;
@@ -96,6 +107,7 @@
       font-weight: 700;
       font-size: 14px;
       box-shadow: var(--shadow);
+      white-space: nowrap;
     }
 
     .cart-badge {
@@ -106,7 +118,7 @@
     }
 
     .hero {
-      padding: 28px 0 16px;
+      padding: 28px 0 12px;
     }
 
     .hero h1 {
@@ -118,7 +130,7 @@
     .hero p {
       color: var(--muted);
       font-size: 15px;
-      max-width: 640px;
+      max-width: 680px;
     }
 
     .grid {
@@ -236,6 +248,71 @@
       background: var(--grad);
       font-weight: 700;
       font-size: 14px;
+    }
+
+    .info-section {
+      margin-top: 36px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .info-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .info-box h3 {
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+
+    .info-box p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .support-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .support-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+    }
+
+    .support-btn.primary {
+      background: var(--grad);
+      border: none;
+    }
+
+    .footer {
+      margin-top: 36px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-elevated);
+      padding: 24px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
 
     .modal-backdrop {
@@ -365,12 +442,23 @@
       padding: 20px 0;
       font-size: 14px;
     }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+    }
   </style>
 </head>
 <body>
   <header class="header">
     <div class="container header-inner">
       <a class="brand" href="./">VELOURA</a>
+      <nav class="nav-links">
+        <a href="#catalogSection">Каталог</a>
+        <a href="#deliverySection">Доставка</a>
+        <a href="#supportSection">Поддержка</a>
+      </nav>
       <button class="cart-btn" id="openCartBtn" type="button">
         <span>Корзина</span>
         <span class="cart-badge" id="cartCount">0</span>
@@ -379,13 +467,36 @@
   </header>
 
   <main class="container">
-    <section class="hero">
+    <section class="hero" id="catalogSection">
       <h1>Каталог VELOURA</h1>
-      <p>Выберите модель и размер, добавьте товар в корзину и оформите заказ.</p>
+      <p>Выберите модель и размер, добавьте товар в корзину и оформите заказ в пару кликов.</p>
     </section>
 
     <section class="grid" id="catalogGrid"></section>
+
+    <section class="info-section" id="deliverySection">
+      <div class="info-box">
+        <h3>Доставка и размеры</h3>
+        <p>Отправляем заказы по всей стране через службы доставки и пункты выдачи. Перед оформлением проверьте выбранный размер — при необходимости подскажем по замерам.</p>
+      </div>
+
+      <div class="info-box" id="supportSection">
+        <h3>Поддержка покупателей</h3>
+        <p>Поможем подобрать размер, уточнить наличие или оформить заказ напрямую.</p>
+        <div class="support-actions">
+          <a class="support-btn primary" href="https://wa.me/79187592034" target="_blank" rel="noopener">Написать в WhatsApp</a>
+          <a class="support-btn" href="tel:+79187592034">Позвонить</a>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div><strong>VELOURA</strong> — магазин одежды и обуви</div>
+      <div>Связь: +7 (918) 759-20-34</div>
+    </div>
+  </footer>
 
   <div class="modal-backdrop" id="cartModal">
     <div class="modal">
@@ -663,22 +774,4 @@
       const orderNum = `VL-${String(Date.now()).slice(-6)}`;
       const totalSum = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
 
-      const lines = [
-        `Новый заказ VELOURA № ${orderNum}`,
-        `Имя: ${name}`,
-        `Телефон: ${phone}`,
-        `Адрес: ${address}`,
-        `Товары:`,
-        ...cart.map(item => `• ${item.title} — размер ${item.size} × ${item.qty} (${formatRub(item.price * item.qty)})`),
-        `Итого: ${formatRub(totalSum)}`
-      ];
-
-      const text = encodeURIComponent(lines.join("\n"));
-      window.open(`https://wa.me/${WHATSAPP_PHONE}?text=${text}`, "_blank", "noopener");
-    });
-
-    renderCatalog();
-    updateCartUI();
-  </script>
-</body>
-</html>
+      const li
