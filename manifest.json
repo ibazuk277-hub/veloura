@@ -1,0 +1,12 @@
+{
+  "name": "VELOURA — Одежда и обувь",
+  "short_name": "VELOURA",
+  "description": "Интернет-магазин одежды и обуви VELOURA. Цены в ₽.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#12101a",
+  "theme_color": "#a855f7",
+  "lang": "ru"
+}
