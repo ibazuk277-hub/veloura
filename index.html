@@ -16,21 +16,12 @@
       --accent-1: #a855f7;
       --accent-2: #ec4899;
       --grad: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
-      --success: #22c55e;
-      --danger: #ef4444;
       --radius: 16px;
       --shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
@@ -45,29 +36,12 @@
       overflow-x: hidden;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: none; }
 
-    button, input, select, textarea {
-      font-family: inherit;
-      color: inherit;
-    }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
 
-    button {
-      cursor: pointer;
-      border: none;
-      background: none;
-    }
-
-    .container {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 0 16px;
-    }
-
-    /* Header */
     .header {
       position: sticky;
       top: 0;
@@ -93,27 +67,10 @@
       display: grid;
       place-items: center;
       flex-shrink: 0;
-      transition: background 0.2s, transform 0.15s;
     }
 
-    .burger-btn:hover {
-      background: var(--card-hover);
-    }
-
-    .burger-lines {
-      width: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .burger-lines span {
-      display: block;
-      height: 2px;
-      width: 100%;
-      border-radius: 2px;
-      background: var(--text);
-    }
+    .burger-lines { width: 18px; display: flex; flex-direction: column; gap: 4px; }
+    .burger-lines span { display: block; height: 2px; width: 100%; border-radius: 2px; background: var(--text); }
 
     .brand {
       display: flex;
@@ -147,11 +104,6 @@
       border-radius: 12px;
       padding: 0 12px;
       height: 40px;
-      transition: border-color 0.2s;
-    }
-
-    .search-box:focus-within {
-      border-color: var(--accent-2);
     }
 
     .search-box input {
@@ -163,16 +115,9 @@
       padding: 0 8px;
     }
 
-    .search-box input::placeholder {
-      color: var(--muted);
-    }
+    .search-box input::placeholder { color: var(--muted); }
 
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 
     .icon-btn {
       position: relative;
@@ -186,12 +131,6 @@
       gap: 7px;
       font-size: 0.88rem;
       font-weight: 600;
-      transition: background 0.2s, border-color 0.2s;
-    }
-
-    .icon-btn:hover {
-      background: var(--card-hover);
-      border-color: rgba(236, 72, 153, 0.45);
     }
 
     .cart-count {
@@ -207,18 +146,13 @@
       padding: 0 6px;
     }
 
-    /* Desktop Top Tabs */
     .desktop-nav {
       display: none;
       border-top: 1px solid var(--border);
       background: rgba(25, 21, 36, 0.75);
     }
 
-    .desktop-nav-inner {
-      display: flex;
-      gap: 6px;
-      padding: 8px 0;
-    }
+    .desktop-nav-inner { display: flex; gap: 6px; padding: 8px 0; }
 
     .nav-tab {
       padding: 8px 16px;
@@ -226,12 +160,6 @@
       font-size: 0.92rem;
       font-weight: 600;
       color: var(--muted);
-      transition: all 0.2s;
-    }
-
-    .nav-tab:hover {
-      color: var(--text);
-      background: rgba(255, 255, 255, 0.05);
     }
 
     .nav-tab.active {
@@ -241,36 +169,18 @@
     }
 
     @media (min-width: 768px) {
-      .desktop-nav {
-        display: block;
-      }
-      .mobile-bottom-nav {
-        display: none !important;
-      }
-      .header-label {
-        display: inline;
-      }
+      .desktop-nav { display: block; }
+      .mobile-bottom-nav { display: none !important; }
+      .header-label { display: inline; }
     }
 
     @media (max-width: 767px) {
-      .header-label {
-        display: none;
-      }
-      .search-box {
-        display: none;
-      }
+      .header-label { display: none; }
+      .search-box { display: none; }
     }
 
-    /* Mobile Search Strip */
-    .mobile-search-wrap {
-      padding: 12px 16px 4px;
-    }
-
-    @media (min-width: 768px) {
-      .mobile-search-wrap {
-        display: none;
-      }
-    }
+    .mobile-search-wrap { padding: 12px 16px 4px; }
+    @media (min-width: 768px) { .mobile-search-wrap { display: none; } }
 
     .mobile-search-box {
       display: flex;
@@ -291,11 +201,8 @@
       padding: 0 8px;
     }
 
-    .mobile-search-box input::placeholder {
-      color: var(--muted);
-    }
+    .mobile-search-box input::placeholder { color: var(--muted); }
 
-    /* Drawer / Burger Menu */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -307,10 +214,7 @@
       transition: opacity 0.22s;
     }
 
-    .drawer-backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
 
     .drawer {
       position: fixed;
@@ -330,9 +234,7 @@
       overflow-y: auto;
     }
 
-    .drawer.open {
-      transform: translateX(0);
-    }
+    .drawer.open { transform: translateX(0); }
 
     .drawer-top {
       display: flex;
@@ -353,11 +255,7 @@
       font-size: 1.1rem;
     }
 
-    .drawer-links {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
+    .drawer-links { display: flex; flex-direction: column; gap: 6px; }
 
     .drawer-link {
       display: flex;
@@ -389,27 +287,16 @@
       gap: 8px;
     }
 
-    .drawer-info strong {
-      color: var(--text);
-    }
+    .drawer-info strong { color: var(--text); }
 
-    /* Main Sections */
-    .section-view {
-      display: none;
-      padding-top: 16px;
-    }
-
-    .section-view.active {
-      display: block;
-      animation: fadeIn 0.2s ease;
-    }
+    .section-view { display: none; padding-top: 16px; }
+    .section-view.active { display: block; animation: fadeIn 0.2s ease; }
 
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Hero Banner */
     .hero {
       position: relative;
       border-radius: 22px;
@@ -423,11 +310,7 @@
       margin-bottom: 22px;
     }
 
-    @media (min-width: 768px) {
-      .hero {
-        padding: 40px 36px;
-      }
-    }
+    @media (min-width: 768px) { .hero { padding: 40px 36px; } }
 
     .hero-tag {
       display: inline-flex;
@@ -459,18 +342,8 @@
       -webkit-text-fill-color: transparent;
     }
 
-    .hero p {
-      color: #dcd6ea;
-      max-width: 580px;
-      font-size: 0.96rem;
-      margin-bottom: 20px;
-    }
-
-    .hero-btns {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
+    .hero p { color: #dcd6ea; max-width: 580px; font-size: 0.96rem; margin-bottom: 20px; }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 10px; }
 
     .btn-primary {
       background: var(--grad);
@@ -483,12 +356,6 @@
       align-items: center;
       gap: 8px;
       box-shadow: 0 8px 22px rgba(236, 72, 153, 0.35);
-      transition: transform 0.15s, filter 0.2s;
-    }
-
-    .btn-primary:hover {
-      filter: brightness(1.07);
-      transform: translateY(-1px);
     }
 
     .btn-secondary {
@@ -502,11 +369,6 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      transition: background 0.2s;
-    }
-
-    .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.13);
     }
 
     .btn-wa {
@@ -520,15 +382,8 @@
       align-items: center;
       gap: 8px;
       box-shadow: 0 8px 20px rgba(22, 163, 74, 0.3);
-      transition: background 0.2s, transform 0.15s;
     }
 
-    .btn-wa:hover {
-      background: #15803d;
-      transform: translateY(-1px);
-    }
-
-    /* Section Headings */
     .section-head {
       display: flex;
       align-items: center;
@@ -538,17 +393,9 @@
       flex-wrap: wrap;
     }
 
-    .section-title {
-      font-size: 1.25rem;
-      font-weight: 800;
-    }
+    .section-title { font-size: 1.25rem; font-weight: 800; }
+    .section-sub { font-size: 0.86rem; color: var(--muted); }
 
-    .section-sub {
-      font-size: 0.86rem;
-      color: var(--muted);
-    }
-
-    /* Category Pills */
     .categories-bar {
       display: flex;
       gap: 8px;
@@ -558,9 +405,7 @@
       scrollbar-width: none;
     }
 
-    .categories-bar::-webkit-scrollbar {
-      display: none;
-    }
+    .categories-bar::-webkit-scrollbar { display: none; }
 
     .cat-pill {
       padding: 9px 15px;
@@ -571,12 +416,6 @@
       font-weight: 600;
       color: var(--muted);
       white-space: nowrap;
-      transition: all 0.2s;
-    }
-
-    .cat-pill:hover {
-      color: var(--text);
-      background: var(--card-hover);
     }
 
     .cat-pill.active {
@@ -585,25 +424,14 @@
       border-color: transparent;
     }
 
-    /* Products Grid */
     .products-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
     }
 
-    @media (min-width: 640px) {
-      .products-grid {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 16px;
-      }
-    }
-
-    @media (min-width: 980px) {
-      .products-grid {
-        grid-template-columns: repeat(4, 1fr);
-      }
-    }
+    @media (min-width: 640px) { .products-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; } }
+    @media (min-width: 980px) { .products-grid { grid-template-columns: repeat(4, 1fr); } }
 
     .product-card {
       background: var(--card);
@@ -631,6 +459,17 @@
       overflow: hidden;
     }
 
+    .product-thumb img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    .product-thumb > * { position: relative; z-index: 1; }
+
     .product-badge {
       align-self: flex-start;
       padding: 4px 9px;
@@ -654,54 +493,35 @@
     .product-cat-label {
       font-size: 0.74rem;
       color: rgba(255, 255, 255, 0.85);
-      background: rgba(18, 16, 26, 0.55);
+      background: rgba(18, 16, 26, 0.65);
       padding: 3px 8px;
       border-radius: 6px;
       align-self: flex-start;
     }
 
-    .product-body {
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      flex: 1;
-    }
-
-    .product-prices {
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .price-now {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: #fff;
-    }
-
-    .price-old {
-      font-size: 0.8rem;
-      color: var(--muted);
-      text-decoration: line-through;
-    }
-
-    .discount-tag {
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: #f472b6;
-    }
+    .product-body { padding: 12px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .product-prices { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+    .price-now { font-size: 1.05rem; font-weight: 800; color: #fff; }
+    .price-old { font-size: 0.8rem; color: var(--muted); text-decoration: line-through; }
+    .discount-tag { font-size: 0.72rem; font-weight: 800; color: #f472b6; }
 
     .product-title {
       font-size: 0.9rem;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text);
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
-      min-height: 2.55em;
+    }
+
+    .product-desc {
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     .size-select {
@@ -724,18 +544,8 @@
       color: #fff;
       font-weight: 700;
       font-size: 0.85rem;
-      transition: filter 0.2s, transform 0.12s;
     }
 
-    .add-btn:hover {
-      filter: brightness(1.08);
-    }
-
-    .add-btn:active {
-      transform: scale(0.98);
-    }
-
-    /* Cards / Panels for Contacts & Profile */
     .panel {
       background: var(--card);
       border: 1px solid var(--border);
@@ -744,17 +554,8 @@
       margin-bottom: 16px;
     }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
-
-    @media (min-width: 820px) {
-      .grid-2 {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 820px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
 
     .info-row {
       display: flex;
@@ -764,32 +565,12 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .info-row:last-child {
-      border-bottom: none;
-    }
+    .info-row:last-child { border-bottom: none; }
+    .info-label { font-size: 0.78rem; color: var(--muted); }
+    .info-val { font-size: 0.94rem; font-weight: 600; }
 
-    .info-label {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    .info-val {
-      font-size: 0.94rem;
-      font-weight: 600;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-
-    .field label {
-      font-size: 0.82rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    .field label { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
 
     .field input, .field textarea, .field select {
       background: var(--bg-elevated);
@@ -801,34 +582,6 @@
       width: 100%;
     }
 
-    .field input:focus, .field textarea:focus, .field select:focus {
-      border-color: var(--accent-2);
-    }
-
-    .auth-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      background: var(--bg-elevated);
-      padding: 4px;
-      border-radius: 12px;
-      margin-bottom: 16px;
-    }
-
-    .auth-tab {
-      padding: 9px;
-      border-radius: 9px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
-    .auth-tab.active {
-      background: var(--grad);
-      color: #fff;
-    }
-
-    /* Footer */
     .footer {
       margin-top: 32px;
       border-top: 1px solid var(--border);
@@ -838,41 +591,13 @@
       color: var(--muted);
     }
 
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 18px;
-    }
+    .footer-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    @media (min-width: 768px) { .footer-grid { grid-template-columns: 1.5fr 1fr 1fr; } }
 
-    @media (min-width: 768px) {
-      .footer-grid {
-        grid-template-columns: 1.5fr 1fr 1fr;
-      }
-    }
+    .footer h4 { color: var(--text); font-size: 0.95rem; margin-bottom: 8px; }
+    .footer-links { display: flex; flex-direction: column; gap: 6px; }
+    .footer-links button, .footer-links a { text-align: left; color: var(--muted); font-size: 0.86rem; }
 
-    .footer h4 {
-      color: var(--text);
-      font-size: 0.95rem;
-      margin-bottom: 8px;
-    }
-
-    .footer-links {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .footer-links button, .footer-links a {
-      text-align: left;
-      color: var(--muted);
-      font-size: 0.86rem;
-    }
-
-    .footer-links button:hover, .footer-links a:hover {
-      color: #f472b6;
-    }
-
-    /* Mobile Bottom Nav */
     .mobile-bottom-nav {
       position: fixed;
       left: 0;
@@ -883,7 +608,7 @@
       backdrop-filter: blur(14px);
       border-top: 1px solid var(--border);
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
     }
 
@@ -899,11 +624,8 @@
       color: var(--muted);
     }
 
-    .mob-nav-btn.active {
-      color: #f472b6;
-    }
+    .mob-nav-btn.active { color: #f472b6; }
 
-    /* Floating WhatsApp */
     .wa-float {
       position: fixed;
       right: 16px;
@@ -917,20 +639,10 @@
       display: grid;
       place-items: center;
       box-shadow: 0 10px 24px rgba(22, 163, 74, 0.42);
-      transition: transform 0.18s;
     }
 
-    @media (min-width: 768px) {
-      .wa-float {
-        bottom: 22px;
-      }
-    }
+    @media (min-width: 768px) { .wa-float { bottom: 22px; } }
 
-    .wa-float:hover {
-      transform: scale(1.06);
-    }
-
-    /* Cart Modal / Drawer */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -943,9 +655,7 @@
       padding: 16px;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal {
       width: 100%;
@@ -990,54 +700,14 @@
       flex-shrink: 0;
     }
 
-    .cart-item-info {
-      flex: 1;
-      min-width: 0;
-    }
+    .cart-item-info { flex: 1; min-width: 0; }
+    .cart-item-title { font-size: 0.88rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cart-item-meta { font-size: 0.78rem; color: var(--muted); }
+    .qty-box { display: flex; align-items: center; gap: 6px; }
+    .qty-btn { width: 28px; height: 28px; border-radius: 8px; background: var(--bg-elevated); border: 1px solid var(--border); font-weight: 700; }
 
-    .cart-item-title {
-      font-size: 0.88rem;
-      font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .cart-item-meta {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    .qty-box {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .qty-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      font-weight: 700;
-    }
-
-    .cart-total-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      margin: 14px 0;
-    }
-
-    .total-line {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 1.05rem;
-      font-weight: 800;
-    }
+    .cart-total-box { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin: 14px 0; }
+    .total-line { display: flex; justify-content: space-between; align-items: center; font-size: 1.05rem; font-weight: 800; }
 
     .toast {
       position: fixed;
@@ -1059,42 +729,18 @@
       box-shadow: var(--shadow);
     }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    .order-card {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 10px;
-      font-size: 0.85rem;
-    }
-
-    .pill-status {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      background: rgba(168, 85, 247, 0.2);
-      color: #e9d5ff;
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <meta name="theme-color" content="#a855f7" />
 </head>
 <body>
 
-  <!-- Header -->
   <header class="header">
     <div class="container header-inner">
       <button class="burger-btn" id="openDrawerBtn" aria-label="Открыть меню">
-        <div class="burger-lines">
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
+        <div class="burger-lines"><span></span><span></span><span></span></div>
       </button>
 
       <a href="#home" class="brand" onclick="switchTab('home'); return false;">
@@ -1108,9 +754,9 @@
       </div>
 
       <div class="header-actions">
-        <button class="icon-btn" onclick="switchTab('profile')" title="Личный кабинет / Регистрация">
-          <span>👤</span>
-          <span class="header-label" id="headerAuthLabel">Войти</span>
+        <button type="button" class="icon-btn" id="headerMaxLink"  onclick="showMaxPhoneNumber(); return false;" target="_blank" rel="noopener" title="Messenger MAX" style="background: linear-gradient(135deg, #2563eb, #06b6d4); color: #fff; border-color: transparent;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect width="24" height="24" rx="6" fill="currentColor"/><path d="M6.5 16.5V7.5L12 12.2L17.5 7.5V16.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="header-label">MAX</span>
         </button>
         <button class="icon-btn" id="openCartBtn" title="Корзина">
           <span>🛒</span>
@@ -1125,12 +771,10 @@
         <button class="nav-tab active" data-tab="home" onclick="switchTab('home')">Главная</button>
         <button class="nav-tab" data-tab="catalog" onclick="switchTab('catalog')">Каталог</button>
         <button class="nav-tab" data-tab="contacts" onclick="switchTab('contacts')">Контакты</button>
-        <button class="nav-tab" data-tab="profile" onclick="switchTab('profile')">Регистрация / Профиль</button>
       </div>
     </nav>
   </header>
 
-  <!-- Mobile Search -->
   <div class="mobile-search-wrap">
     <div class="mobile-search-box">
       <span>🔍</span>
@@ -1138,7 +782,6 @@
     </div>
   </div>
 
-  <!-- Burger Drawer -->
   <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
   <aside class="drawer" id="drawer" aria-label="Навигация">
     <div class="drawer-top">
@@ -1162,10 +805,10 @@
         <span>📞 Контакты</span>
         <span>→</span>
       </button>
-      <button class="drawer-link" data-tab="profile" onclick="switchTab('profile'); closeDrawer();">
-        <span>🔐 Регистрация / Профиль</span>
+      <a class="drawer-link" href="./admin.html">
+        <span>⚙️ Админ-панель</span>
         <span>→</span>
-      </button>
+      </a>
       <button class="drawer-link" onclick="closeDrawer(); openCartModal();">
         <span>🛒 Корзина (<span id="drawerCartCount">0</span>)</span>
         <span>→</span>
@@ -1182,21 +825,21 @@
     </div>
   </aside>
 
-  <!-- Main Content -->
   <main class="container">
-
-    <!-- HOME TAB -->
     <section class="section-view active" id="view-home">
       <div class="hero">
         <div class="hero-tag">✨ Новая коллекция • Цены в ₽</div>
         <h1>Стильная одежда и обувь в <span>VELOURA</span></h1>
         <p>
-          Подборка актуальных моделей на каждый день: худи, пальто, костюмы, платья и кроссовки.
-          Оформляйте заказ в корзине или пишите напрямую в WhatsApp.
+          Актуальные модели на каждый день: худи, пальто, костюмы, платья, брюки и кроссовки.
+          Выбирайте размер, добавляйте в корзину и оформляйте заказ в WhatsApp.
         </p>
         <div class="hero-btns">
+          <button type="button" class="btn-primary" id="heroMaxLink"  onclick="showMaxPhoneNumber(); return false;" target="_blank" rel="noopener" style="background: linear-gradient(135deg, #2563eb, #06b6d4); box-shadow: 0 8px 22px rgba(37, 99, 235, 0.35);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect width="24" height="24" rx="6" fill="currentColor"/><path d="M6.5 16.5V7.5L12 12.2L17.5 7.5V16.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Написать в MAX</span>
+          </button>
           <button class="btn-primary" onclick="switchTab('catalog')">Перейти в каталог</button>
-          <button class="btn-secondary" onclick="switchTab('profile')">Регистрация и профиль</button>
           <a class="btn-wa" id="heroWaLink" target="_blank" rel="noopener">WhatsApp +7 (918) 759-20-34</a>
         </div>
       </div>
@@ -1204,7 +847,7 @@
       <div class="section-head">
         <div>
           <h2 class="section-title">Популярные товары</h2>
-          <p class="section-sub">Хиты продаж с быстрым добавлением в корзину</p>
+          <p class="section-sub">Хиты каталога с выбором размера и быстрым добавлением в корзину</p>
         </div>
         <button class="btn-secondary" style="padding:8px 14px; font-size:0.84rem;" onclick="switchTab('catalog')">
           Весь каталог →
@@ -1214,11 +857,10 @@
       <div class="products-grid" id="popularProductsGrid"></div>
     </section>
 
-    <!-- CATALOG TAB -->
     <section class="section-view" id="view-catalog">
       <div class="section-head">
         <div>
-          <h2 class="section-title">Каталог товаров</h2>
+          <h2 class="section-title">Каталог одежды и обуви</h2>
           <p class="section-sub" id="catalogCountLabel">Показано товаров: 0</p>
         </div>
         <select id="sortSelect" class="size-select" style="width:auto; min-width:180px; padding:9px 12px;" onchange="renderCatalog()">
@@ -1233,12 +875,11 @@
       <div class="products-grid" id="catalogProductsGrid"></div>
     </section>
 
-    <!-- CONTACTS TAB -->
     <section class="section-view" id="view-contacts">
       <div class="section-head">
         <div>
           <h2 class="section-title">Контакты VELOURA</h2>
-          <p class="section-sub">Связь с менеджером по заказам, размерам и наличию</p>
+          <p class="section-sub">Связь по заказам, размерам и наличию в каталоге</p>
         </div>
       </div>
 
@@ -1262,14 +903,20 @@
             <span class="info-val">Российские рубли (₽)</span>
           </div>
           <div class="info-row">
-            <span class="info-label">Режим приёма заявок</span>
-            <span class="info-val">Ежедневно с 09:00 до 22:00</span>
+            <span class="info-label">Messenger MAX (номер +7 (918) 759-20-34 / профиль)</span>
+            <span class="info-val" id="contactsMaxDisplay">Ссылка профиля MAX</span>
+          </div>
+          <div class="field" style="margin-top:10px; margin-bottom:6px;">
+            <label for="maxProfileInput">Ссылка на профиль/чат в Messenger MAX (вставляется 1 раз)</label>
+            <div style="display:flex; gap:8px;">
+              <input type="url" id="maxProfileInput" placeholder="https://max.ru/..." />
+              <button type="button" class="btn-secondary" style="padding:8px 12px; white-space:nowrap;" onclick="saveMaxInput()">Сохранить</button>
+            </div>
           </div>
 
           <div style="margin-top:16px; display:flex; flex-wrap:wrap; gap:10px;">
-            <a class="btn-wa" id="contactsWaLink" target="_blank" rel="noopener">
-              Написать в WhatsApp
-            </a>
+            <button type="button" class="btn-primary" id="contactsMaxLink"  onclick="showMaxPhoneNumber(); return false;" target="_blank" rel="noopener" style="background: linear-gradient(135deg, #2563eb, #06b6d4);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect width="24" height="24" rx="6" fill="currentColor"/><path d="M6.5 16.5V7.5L12 12.2L17.5 7.5V16.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Открыть Messenger MAX</span></button>
+            <a class="btn-wa" id="contactsWaLink" target="_blank" rel="noopener">Написать в WhatsApp</a>
             <button class="btn-secondary" onclick="copyPhone()">Скопировать номер</button>
           </div>
         </div>
@@ -1285,8 +932,8 @@
               <input type="text" id="cName" placeholder="Например, Анна" required />
             </div>
             <div class="field">
-              <label for="cMsg">Ваш вопрос или артикул товара</label>
-              <textarea id="cMsg" rows="3" placeholder="Здравствуйте! Подскажите по размеру и доставке..." required></textarea>
+              <label for="cMsg">Ваш вопрос или название модели</label>
+              <textarea id="cMsg" rows="3" placeholder="Здравствуйте! Подскажите по размеру и наличию..." required></textarea>
             </div>
             <button type="submit" class="btn-primary" style="width:100%; justify-content:center;">
               Отправить в WhatsApp (+7 918 759-20-34)
@@ -1295,109 +942,8 @@
         </div>
       </div>
     </section>
-
-    <!-- PROFILE / REGISTRATION TAB -->
-    <section class="section-view" id="view-profile">
-      <div class="section-head">
-        <div>
-          <h2 class="section-title">Регистрация и личный кабинет</h2>
-          <p class="section-sub">Сохраняйте данные покупателя, адрес и историю заказов</p>
-        </div>
-      </div>
-
-      <div id="profileLoggedOutView" class="grid-2">
-        <div class="panel">
-          <div class="auth-tabs">
-            <button type="button" class="auth-tab active" id="tabRegister" onclick="setAuthMode('register')">Регистрация</button>
-            <button type="button" class="auth-tab" id="tabLogin" onclick="setAuthMode('login')">Вход</button>
-          </div>
-
-          <form id="registerForm" onsubmit="handleRegister(event)">
-            <div class="field">
-              <label for="regName">Имя и фамилия</label>
-              <input type="text" id="regName" placeholder="Например, Анастасия" required />
-            </div>
-            <div class="field">
-              <label for="regPhone">Ваш телефон</label>
-              <input type="tel" id="regPhone" placeholder="+7 (___) ___-__-__" required />
-            </div>
-            <div class="field">
-              <label for="regAddress">Адрес доставки</label>
-              <input type="text" id="regAddress" value="Костанайская область, посёлок Качар, 1-й микрорайон" required />
-            </div>
-            <div class="field">
-              <label for="regPass">Пароль</label>
-              <input type="password" id="regPass" placeholder="Минимум 4 символа" minlength="4" required />
-            </div>
-            <button type="submit" class="btn-primary" style="width:100%; justify-content:center;">
-              Зарегистрироваться
-            </button>
-          </form>
-
-          <form id="loginForm" style="display:none;" onsubmit="handleLogin(event)">
-            <div class="field">
-              <label for="loginPhone">Телефон или имя</label>
-              <input type="text" id="loginPhone" placeholder="Введите телефон или имя" required />
-            </div>
-            <div class="field">
-              <label for="loginPass">Пароль</label>
-              <input type="password" id="loginPass" placeholder="Введите пароль" required />
-            </div>
-            <button type="submit" class="btn-primary" style="width:100%; justify-content:center;">
-              Войти в аккаунт
-            </button>
-          </form>
-        </div>
-
-        <div class="panel">
-          <h3 style="font-size:1.05rem; margin-bottom:10px;">Зачем нужен профиль</h3>
-          <div class="info-row">
-            <span class="info-label">Быстрое оформление</span>
-            <span class="info-val">Имя, телефон и адрес подставляются в заказ автоматически</span>
-          </div>
-          <div class="info-row">
-            <span class="info-label">История покупок</span>
-            <span class="info-val">Все оформленные заказы сохраняются в вашем профиле</span>
-          </div>
-          <div class="info-row">
-            <span class="info-label">Связь с магазином</span>
-            <span class="info-val">WhatsApp +7 (918) 759-20-34 • Костанайская область, посёлок Качар, 1-й микрорайон</span>
-          </div>
-        </div>
-      </div>
-
-      <div id="profileLoggedInView" style="display:none;">
-        <div class="grid-2">
-          <div class="panel">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-              <h3 style="font-size:1.08rem;">Профиль покупателя</h3>
-              <button class="btn-secondary" style="padding:7px 12px; font-size:0.82rem;" onclick="logoutUser()">Выйти</button>
-            </div>
-            <div class="info-row">
-              <span class="info-label">Имя</span>
-              <span class="info-val" id="profName">—</span>
-            </div>
-            <div class="info-row">
-              <span class="info-label">Телефон</span>
-              <span class="info-val" id="profPhone">—</span>
-            </div>
-            <div class="info-row">
-              <span class="info-label">Адрес</span>
-              <span class="info-val" id="profAddress">—</span>
-            </div>
-          </div>
-
-          <div class="panel">
-            <h3 style="font-size:1.08rem; margin-bottom:12px;">Мои заказы</h3>
-            <div id="ordersList"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
   </main>
 
-  <!-- Footer -->
   <footer class="footer">
     <div class="container footer-grid">
       <div>
@@ -1415,7 +961,7 @@
           <button onclick="switchTab('home')">Главная</button>
           <button onclick="switchTab('catalog')">Каталог</button>
           <button onclick="switchTab('contacts')">Контакты</button>
-          <button onclick="switchTab('profile')">Регистрация / Профиль</button>
+          <a href="./admin.html">Админ-панель</a>
         </div>
       </div>
 
@@ -1430,14 +976,12 @@
     </div>
   </footer>
 
-  <!-- Floating WhatsApp Button -->
   <a class="wa-float" id="floatWaLink" target="_blank" rel="noopener" aria-label="Написать в WhatsApp">
     <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <path d="M12.04 2c-5.52 0-10 4.42-10 9.88 0 1.75.46 3.45 1.34 4.95L2 22l5.33-1.38c1.45.79 3.08 1.21 4.71 1.21 5.52 0 10-4.42 10-9.88S17.56 2 12.04 2zm5.82 14.02c-.24.68-1.41 1.3-1.94 1.38-.5.08-1.14.11-1.84-.11-.42-.13-.97-.31-1.67-.61-2.94-1.25-4.86-4.17-5.01-4.36-.15-.19-1.2-1.57-1.2-3 0-1.43.76-2.13 1.03-2.42.27-.29.59-.36.79-.36.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.58.83 1.99.9 2.13.07.15.12.32.02.51-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.24 1.64 2.01 1.13.99 2.08 1.3 2.37 1.45.29.15.46.12.63-.07.17-.2.73-.84.92-1.13.2-.29.39-.24.66-.15.27.1 1.71.8 2 .94.29.15.49.22.56.34.07.12.07.71-.17 1.39z"/>
     </svg>
   </a>
 
-  <!-- Mobile Bottom Navigation -->
   <nav class="mobile-bottom-nav" aria-label="Нижнее меню">
     <button class="mob-nav-btn active" data-tab="home" onclick="switchTab('home')">
       <span>🏠</span>
@@ -1451,13 +995,8 @@
       <span>📞</span>
       <span>Контакты</span>
     </button>
-    <button class="mob-nav-btn" data-tab="profile" onclick="switchTab('profile')">
-      <span>👤</span>
-      <span>Профиль</span>
-    </button>
   </nav>
 
-  <!-- Cart & Checkout Modal -->
   <div class="modal-backdrop" id="cartModalBackdrop" onclick="handleBackdropClick(event)">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cartModalTitle">
       <div class="modal-head">
@@ -1467,7 +1006,7 @@
 
       <div id="cartItemsContainer"></div>
 
-      <div class="cart-total-box" id="cartSummaryBox">
+      <div class="cart-total-box">
         <div class="total-line">
           <span>Итого к оплате:</span>
           <span id="cartTotalPrice" style="color:#f472b6;">0 ₽</span>
@@ -1487,31 +1026,26 @@
           <label for="orderAddress">Адрес доставки</label>
           <input type="text" id="orderAddress" value="Костанайская область, посёлок Качар, 1-й микрорайон" required />
         </div>
-        <button type="submit" class="btn-primary" style="width:100%; justify-content:center;">
-          Оформить заказ и отправить в WhatsApp
-        </button>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <button type="button" onclick="showMaxPhoneNumber()" class="btn-primary" style="width:100%; justify-content:center; background: linear-gradient(135deg, #2563eb, #06b6d4);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect width="24" height="24" rx="6" fill="currentColor"/><path d="M6.5 16.5V7.5L12 12.2L17.5 7.5V16.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Оформить и отправить в Messenger MAX</span>
+          </button>
+          <button type="submit" class="btn-wa" style="width:100%; justify-content:center;">
+            Оформить заказ и отправить в WhatsApp
+          </button>
+        </div>
       </form>
     </div>
   </div>
 
-  <!-- Toast -->
   <div class="toast" id="toast"></div>
 
   <script>
     const STORE_PHONE = "79187592034";
     const STORE_PHONE_PRETTY = "+7 (918) 759-20-34";
-    const STORE_ADDRESS = "Костанайская область, посёлок Качар, 1-й микрорайон";
 
-    const CATEGORIES = [
-      "Все",
-      "Худи и свитшоты",
-      "Верхняя одежда",
-      "Платья и костюмы",
-      "Брюки и джинсы",
-      "Обувь"
-    ];
-
-    const PRODUCTS = [
+    const DEFAULT_PRODUCTS = [
       {
         id: 1,
         title: "Худи оверсайз Velvet Night",
@@ -1521,7 +1055,10 @@
         badge: "ХИТ",
         emoji: "🧥",
         grad: "linear-gradient(135deg, #581c87, #be185d)",
-        sizes: ["S", "M", "L", "XL"]
+        sizes: ["S", "M", "L", "XL"],
+        inStock: true,
+        description: "Мягкий плотный футер свободного кроя для повседневных образов.",
+        image: ""
       },
       {
         id: 2,
@@ -1532,7 +1069,10 @@
         badge: "-23%",
         emoji: "🧥",
         grad: "linear-gradient(135deg, #312e81, #701a75)",
-        sizes: ["XS", "S", "M", "L"]
+        sizes: ["XS", "S", "M", "L"],
+        inStock: true,
+        description: "Классическое пальто прямого силуэта на прохладную погоду.",
+        image: ""
       },
       {
         id: 3,
@@ -1543,7 +1083,10 @@
         badge: "NEW",
         emoji: "👗",
         grad: "linear-gradient(135deg, #831843, #6b21a8)",
-        sizes: ["XS", "S", "M", "L"]
+        sizes: ["XS", "S", "M", "L"],
+        inStock: true,
+        description: "Элегантное платье длины миди с комфортной посадкой.",
+        image: ""
       },
       {
         id: 4,
@@ -1554,71 +1097,127 @@
         badge: "ТОП",
         emoji: "👟",
         grad: "linear-gradient(135deg, #1e1b4b, #9d174d)",
-        sizes: ["37", "38", "39", "40", "41", "42"]
-      },
-      {
-        id: 5,
-        title: "Костюм двойка мягкий велюр",
-        category: "Платья и костюмы",
-        price: 3690,
-        oldPrice: 4800,
-        badge: "-23%",
-        emoji: "✨",
-        grad: "linear-gradient(135deg, #4c1d95, #be123c)",
-        sizes: ["S", "M", "L", "XL"]
-      },
-      {
-        id: 6,
-        title: "Джинсы широкие Street Fit",
-        category: "Брюки и джинсы",
-        price: 2790,
-        oldPrice: 3600,
-        badge: "ХИТ",
-        emoji: "👖",
-        grad: "linear-gradient(135deg, #1e293b, #6d28d9)",
-        sizes: ["XS", "S", "M", "L", "XL"]
-      },
-      {
-        id: 7,
-        title: "Куртка укороченная Glossy Plum",
-        category: "Верхняя одежда",
-        price: 5490,
-        oldPrice: 6990,
-        badge: "NEW",
-        emoji: "🧤",
-        grad: "linear-gradient(135deg, #4a044e, #9d174d)",
-        sizes: ["S", "M", "L"]
-      },
-      {
-        id: 8,
-        title: "Лоферы на массивной платформе",
-        category: "Обувь",
-        price: 3590,
-        oldPrice: 4490,
-        badge: "-20%",
-        emoji: "👞",
-        grad: "linear-gradient(135deg, #27272a, #86198f)",
-        sizes: ["36", "37", "38", "39", "40"]
+        sizes: ["37", "38", "39", "40", "41", "42"],
+        inStock: true,
+        description: "Лёгкие кроссовки на удобной подошве для активного дня.",
+        image: ""
       }
     ];
 
+    let PRODUCTS = DEFAULT_PRODUCTS.slice();
     let activeCategory = "Все";
     let searchQuery = "";
     let cart = JSON.parse(localStorage.getItem("veloura_cart") || "[]");
-    let currentUser = JSON.parse(localStorage.getItem("veloura_user") || "null");
-    let orders = JSON.parse(localStorage.getItem("veloura_orders") || "[]");
+
+    function getCategories() {
+      const set = new Set(["Все"]);
+      PRODUCTS.forEach(p => { if (p.category) set.add(p.category); });
+      return Array.from(set);
+    }
 
     function formatRub(num) {
-      return Number(num).toLocaleString("ru-RU") + " ₽";
+      return Number(num || 0).toLocaleString("ru-RU") + " ₽";
     }
 
     function buildWaUrl(text) {
       return `https://wa.me/${STORE_PHONE}?text=${encodeURIComponent(text)}`;
     }
 
+
+    // В мессенджере MAX нет публичного формата ссылки по номеру телефона наподобие wa.me/79187592034.
+    // Поэтому можно сохранить точную ссылку профиля/чата в MAX один раз (или использовать https://max.ru/),
+    // а при оформлении заказа текст со столбиком автоматически копируется в буфер обмена и открывается MAX.
+    const MAX_DEFAULT_URL = "https://max.ru/";
+
+    function getMaxUrl() {
+      const saved = (localStorage.getItem("veloura_max_url") || "").trim();
+      return saved || MAX_DEFAULT_URL;
+    }
+
+    function setMaxUrl(url) {
+      const clean = (url || "").trim();
+      if (!clean) {
+        localStorage.removeItem("veloura_max_url");
+      } else {
+        localStorage.setItem("veloura_max_url", clean);
+      }
+      initMessengerLinks();
+    }
+
+    function openMaxWithOrder(messageText) {
+      const targetUrl = getMaxUrl();
+      if (navigator.clipboard && messageText) {
+        navigator.clipboard.writeText(messageText).catch(() => {});
+      }
+      if (!localStorage.getItem("veloura_max_url")) {
+        showToast("Столбик заказа скопирован! Вставьте ссылку профиля MAX или откройте MAX.");
+      } else {
+        showToast("Столбик заказа скопирован — открываю Messenger MAX");
+      }
+      window.open(targetUrl, "_blank", "noopener");
+    }
+
+    function initMessengerLinks() {
+      const maxUrl = getMaxUrl();
+      ["headerMaxLink", "heroMaxLink", "contactsMaxLink"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.href = maxUrl;
+      });
+      const disp = document.getElementById("contactsMaxDisplay");
+      if (disp) disp.textContent = localStorage.getItem("veloura_max_url") ? maxUrl : "https://max.ru/ (укажите ссылку профиля в MAX)";
+      const inp = document.getElementById("maxProfileInput");
+      if (inp && localStorage.getItem("veloura_max_url")) inp.value = localStorage.getItem("veloura_max_url");
+    }
+
+    function saveMaxInput() {
+      const inp = document.getElementById("maxProfileInput");
+      if (!inp) return;
+      setMaxUrl(inp.value);
+      showToast("Ссылка Messenger MAX сохранена");
+    }
+
+    function buildOrderMessage() {
+      const name = (document.getElementById("orderName")?.value || "").trim();
+      const phone = (document.getElementById("orderPhone")?.value || "").trim();
+      const address = (document.getElementById("orderAddress")?.value || "").trim();
+      const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const orderId = "VL-" + Math.floor(100000 + Math.random() * 900000);
+      const itemsText = cart
+        .map(i => `• ${i.title} (размер ${i.size}) × ${i.qty} — ${formatRub(i.price * i.qty)}`)
+        .join("\n");
+      return {
+        name, phone, address, total, orderId,
+        message:
+          `Здравствуйте! Новый заказ в магазине VELOURA:\n` +
+          `Номер заказа: ${orderId}\n` +
+          `Имя: ${name}\n` +
+          `Телефон клиента: ${phone}\n` +
+          `Адрес доставки: ${address}\n\n` +
+          `Товары:\n${itemsText}\n\n` +
+          `Итого: ${formatRub(total)}`
+      };
+    }
+
+    function submitOrderToMax() {
+      if (!cart.length) { showToast("Сначала добавьте товар в корзину"); return; }
+      const name = (document.getElementById("orderName")?.value || "").trim();
+      const phone = (document.getElementById("orderPhone")?.value || "").trim();
+      const address = (document.getElementById("orderAddress")?.value || "").trim();
+      if (!name || !phone || !address) {
+        showToast("Заполните имя, телефон и адрес доставки");
+        return;
+      }
+      const data = buildOrderMessage();
+      openMaxWithOrder(data.message);
+      cart = [];
+      saveCart();
+      updateCartUI();
+      renderCartModal();
+      closeCartModal();
+    }
+
     function initWaLinks() {
-      const defaultMsg = "Привет! Я с сайта VELOURA, хочу уточнить по товарам.";
-      const url = buildWaUrl(defaultMsg);
+      const url = buildWaUrl("Привет! Я с сайта VELOURA, хочу уточнить по одежде и обуви.");
       ["heroWaLink", "drawerWaLink", "contactsWaLink", "footerWaLink", "floatWaLink"].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.href = url;
@@ -1638,12 +1237,8 @@
       const target = document.getElementById(`view-${tabName}`);
       if (target) target.classList.add("active");
 
-      document.querySelectorAll(".nav-tab").forEach(b => {
-        b.classList.toggle("active", b.dataset.tab === tabName);
-      });
-      document.querySelectorAll(".mob-nav-btn").forEach(b => {
-        b.classList.toggle("active", b.dataset.tab === tabName);
-      });
+      document.querySelectorAll(".nav-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
+      document.querySelectorAll(".mob-nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
       document.querySelectorAll(".drawer-link").forEach(b => {
         if (b.dataset.tab) b.classList.toggle("active", b.dataset.tab === tabName);
       });
@@ -1662,18 +1257,22 @@
     }
 
     function createProductCard(item) {
-      const discount = item.oldPrice
+      const discount = item.oldPrice && item.oldPrice > item.price
         ? Math.round(((item.oldPrice - item.price) / item.oldPrice) * 100)
         : 0;
-
-      const optionsHtml = item.sizes.map(s => `<option value="${s}">Размер: ${s}</option>`).join("");
+      const sizes = Array.isArray(item.sizes) && item.sizes.length ? item.sizes : ["Единый размер"];
+      const optionsHtml = sizes.map(s => `<option value="${s}">Размер: ${s}</option>`).join("");
+      const imgTag = item.image
+        ? `<img src="${item.image}" alt="${item.title}" loading="lazy" onerror="this.style.display='none'" />`
+        : "";
 
       return `
         <article class="product-card">
-          <div class="product-thumb" style="background: ${item.grad};">
-            <span class="product-badge">${item.badge}</span>
-            <div class="product-emoji">${item.emoji}</div>
-            <span class="product-cat-label">${item.category}</span>
+          <div class="product-thumb" style="background: ${item.grad || 'linear-gradient(135deg, #581c87, #be185d)'};">
+            ${imgTag}
+            <span class="product-badge">${item.badge || (discount > 0 ? '-' + discount + '%' : 'НОВИНКА')}</span>
+            <div class="product-emoji">${item.image ? "" : (item.emoji || "✨")}</div>
+            <span class="product-cat-label">${item.category || "Одежда"}</span>
           </div>
           <div class="product-body">
             <div class="product-prices">
@@ -1682,6 +1281,7 @@
               ${discount > 0 ? `<span class="discount-tag">-${discount}%</span>` : ""}
             </div>
             <h3 class="product-title">${item.title}</h3>
+            ${item.description ? `<p class="product-desc">${item.description}</p>` : ""}
             <select class="size-select" id="size-${item.id}">${optionsHtml}</select>
             <button class="add-btn" onclick="addToCart(${item.id})">В корзину</button>
           </div>
@@ -1696,8 +1296,10 @@
 
     function renderCategories() {
       const bar = document.getElementById("categoriesBar");
-      bar.innerHTML = CATEGORIES.map(cat => `
-        <button class="cat-pill ${cat === activeCategory ? "active" : ""}" onclick="selectCategory('${cat.replace(/'/g, "\\'")}')">
+      const cats = getCategories();
+      if (!cats.includes(activeCategory)) activeCategory = "Все";
+      bar.innerHTML = cats.map(cat => `
+        <button class="cat-pill ${cat === activeCategory ? "active" : ""}" onclick="selectCategory('${cat.replace(/'/g, "\'")}')">
           ${cat}
         </button>
       `).join("");
@@ -1716,15 +1318,20 @@
       let list = PRODUCTS.filter(p => {
         const matchCat = activeCategory === "Все" || p.category === activeCategory;
         const matchSearch = !q ||
-          p.title.toLowerCase().includes(q) ||
-          p.category.toLowerCase().includes(q);
+          (p.title || "").toLowerCase().includes(q) ||
+          (p.category || "").toLowerCase().includes(q) ||
+          (p.description || "").toLowerCase().includes(q);
         return matchCat && matchSearch;
       });
 
       if (sortVal === "price-asc") list.sort((a, b) => a.price - b.price);
       if (sortVal === "price-desc") list.sort((a, b) => b.price - a.price);
       if (sortVal === "discount") {
-        list.sort((a, b) => ((b.oldPrice - b.price) / b.oldPrice) - ((a.oldPrice - a.price) / a.oldPrice));
+        list.sort((a, b) => {
+          const da = a.oldPrice > a.price ? (a.oldPrice - a.price) / a.oldPrice : 0;
+          const db = b.oldPrice > b.price ? (b.oldPrice - b.price) / b.oldPrice : 0;
+          return db - da;
+        });
       }
 
       const grid = document.getElementById("catalogProductsGrid");
@@ -1742,7 +1349,8 @@
       const product = PRODUCTS.find(p => p.id === productId);
       if (!product) return;
       const sizeEl = document.getElementById(`size-${productId}`);
-      const size = sizeEl ? sizeEl.value : product.sizes[0];
+      const sizes = Array.isArray(product.sizes) && product.sizes.length ? product.sizes : ["Единый размер"];
+      const size = sizeEl ? sizeEl.value : sizes[0];
 
       const existing = cart.find(item => item.id === product.id && item.size === size);
       if (existing) {
@@ -1752,7 +1360,7 @@
           id: product.id,
           title: product.title,
           price: product.price,
-          emoji: product.emoji,
+          emoji: product.emoji || "✨",
           size,
           qty: 1
         });
@@ -1766,9 +1374,7 @@
     function changeQty(index, delta) {
       if (!cart[index]) return;
       cart[index].qty += delta;
-      if (cart[index].qty <= 0) {
-        cart.splice(index, 1);
-      }
+      if (cart[index].qty <= 0) cart.splice(index, 1);
       saveCart();
       updateCartUI();
       renderCartModal();
@@ -1781,9 +1387,7 @@
       renderCartModal();
     }
 
-    function saveCart() {
-      localStorage.setItem("veloura_cart", JSON.stringify(cart));
-    }
+    function saveCart() { localStorage.setItem("veloura_cart", JSON.stringify(cart)); }
 
     function updateCartUI() {
       const totalCount = cart.reduce((acc, item) => acc + item.qty, 0);
@@ -1792,18 +1396,12 @@
     }
 
     function openCartModal() {
-      fillCheckoutFromUser();
       renderCartModal();
       document.getElementById("cartModalBackdrop").classList.add("open");
     }
 
-    function closeCartModal() {
-      document.getElementById("cartModalBackdrop").classList.remove("open");
-    }
-
-    function handleBackdropClick(e) {
-      if (e.target.id === "cartModalBackdrop") closeCartModal();
-    }
+    function closeCartModal() { document.getElementById("cartModalBackdrop").classList.remove("open"); }
+    function handleBackdropClick(e) { if (e.target.id === "cartModalBackdrop") closeCartModal(); }
 
     function renderCartModal() {
       const container = document.getElementById("cartItemsContainer");
@@ -1832,51 +1430,23 @@
       `).join("");
     }
 
-    function fillCheckoutFromUser() {
-      const nameInput = document.getElementById("orderName");
-      const phoneInput = document.getElementById("orderPhone");
-      const addrInput = document.getElementById("orderAddress");
-
-      if (currentUser) {
-        if (!nameInput.value) nameInput.value = currentUser.name || "";
-        if (!phoneInput.value) phoneInput.value = currentUser.phone || "";
-        if (!addrInput.value) addrInput.value = currentUser.address || STORE_ADDRESS;
-      } else if (!addrInput.value) {
-        addrInput.value = STORE_ADDRESS;
-      }
-    }
-
     function submitOrder(e) {
       e.preventDefault();
-      if (!cart.length) {
-        showToast("Сначала добавьте товар в корзину");
-        return;
-      }
+      if (!cart.length) { showToast("Сначала добавьте товар в корзину"); return; }
 
       const name = document.getElementById("orderName").value.trim();
       const phone = document.getElementById("orderPhone").value.trim();
       const address = document.getElementById("orderAddress").value.trim();
       const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const orderId = "VL-" + Math.floor(100000 + Math.random() * 900000);
 
       const itemsText = cart
         .map(i => `• ${i.title} (размер ${i.size}) × ${i.qty} — ${formatRub(i.price * i.qty)}`)
         .join("\n");
 
-      const orderRecord = {
-        id: "VL-" + Math.floor(100000 + Math.random() * 900000),
-        date: new Date().toLocaleDateString("ru-RU"),
-        items: cart.map(i => `${i.title} (${i.size}) ×${i.qty}`),
-        total,
-        address,
-        status: "Отправлено в WhatsApp"
-      };
-
-      orders.unshift(orderRecord);
-      localStorage.setItem("veloura_orders", JSON.stringify(orders));
-
       const message =
         `Здравствуйте! Новый заказ в магазине VELOURA:\n` +
-        `Номер заказа: ${orderRecord.id}\n` +
+        `Номер заказа: ${orderId}\n` +
         `Имя: ${name}\n` +
         `Телефон клиента: ${phone}\n` +
         `Адрес доставки: ${address}\n\n` +
@@ -1889,7 +1459,6 @@
       saveCart();
       updateCartUI();
       renderCartModal();
-      renderProfile();
       closeCartModal();
       showToast("Заказ сформирован и открыт в WhatsApp");
     }
@@ -1898,98 +1467,25 @@
       e.preventDefault();
       const name = document.getElementById("cName").value.trim();
       const msg = document.getElementById("cMsg").value.trim();
-      const text = `Привет! Я с сайта VELOURA. Меня зовут ${name}. ${msg}`;
-      window.open(buildWaUrl(text), "_blank", "noopener");
+      window.open(buildWaUrl(`Привет! Я с сайта VELOURA. Меня зовут ${name}. ${msg}`), "_blank", "noopener");
     }
 
     function copyPhone() {
-      navigator.clipboard?.writeText(STORE_PHONE_PRETTY).then(() => {
-        showToast(`Скопировано: ${STORE_PHONE_PRETTY}`);
-      }).catch(() => {
-        showToast(STORE_PHONE_PRETTY);
-      });
+      navigator.clipboard?.writeText(STORE_PHONE_PRETTY).then(() => showToast(`Скопировано: ${STORE_PHONE_PRETTY}`)).catch(() => showToast(STORE_PHONE_PRETTY));
     }
 
-    function setAuthMode(mode) {
-      const isReg = mode === "register";
-      document.getElementById("tabRegister").classList.toggle("active", isReg);
-      document.getElementById("tabLogin").classList.toggle("active", !isReg);
-      document.getElementById("registerForm").style.display = isReg ? "block" : "none";
-      document.getElementById("loginForm").style.display = isReg ? "none" : "block";
-    }
-
-    function handleRegister(e) {
-      e.preventDefault();
-      const user = {
-        name: document.getElementById("regName").value.trim(),
-        phone: document.getElementById("regPhone").value.trim(),
-        address: document.getElementById("regAddress").value.trim(),
-        password: document.getElementById("regPass").value
-      };
-      currentUser = user;
-      localStorage.setItem("veloura_user", JSON.stringify(user));
-      localStorage.setItem("veloura_saved_account", JSON.stringify(user));
-      renderProfile();
-      showToast(`Добро пожаловать, ${user.name}!`);
-    }
-
-    function handleLogin(e) {
-      e.preventDefault();
-      const idVal = document.getElementById("loginPhone").value.trim().toLowerCase();
-      const passVal = document.getElementById("loginPass").value;
-      const saved = JSON.parse(localStorage.getItem("veloura_saved_account") || "null");
-
-      if (saved && (saved.phone.toLowerCase() === idVal || saved.name.toLowerCase() === idVal) && saved.password === passVal) {
-        currentUser = saved;
-        localStorage.setItem("veloura_user", JSON.stringify(currentUser));
-        renderProfile();
-        showToast(`Вы вошли как ${currentUser.name}`);
-      } else {
-        showToast("Аккаунт не найден. Сначала зарегистрируйтесь.");
-      }
-    }
-
-    function logoutUser() {
-      currentUser = null;
-      localStorage.removeItem("veloura_user");
-      renderProfile();
-      showToast("Вы вышли из аккаунта");
-    }
-
-    function renderProfile() {
-      const loggedOut = document.getElementById("profileLoggedOutView");
-      const loggedIn = document.getElementById("profileLoggedInView");
-      const headerLabel = document.getElementById("headerAuthLabel");
-
-      if (currentUser) {
-        loggedOut.style.display = "none";
-        loggedIn.style.display = "block";
-        headerLabel.textContent = currentUser.name;
-        document.getElementById("profName").textContent = currentUser.name;
-        document.getElementById("profPhone").textContent = currentUser.phone;
-        document.getElementById("profAddress").textContent = currentUser.address || STORE_ADDRESS;
-      } else {
-        loggedOut.style.display = "grid";
-        loggedIn.style.display = "none";
-        headerLabel.textContent = "Войти";
-      }
-
-      const ordersEl = document.getElementById("ordersList");
-      if (!orders.length) {
-        ordersEl.innerHTML = `<p style="font-size:0.86rem; color:var(--muted);">Заказов пока нет.</p>`;
-      } else {
-        ordersEl.innerHTML = orders.map(o => `
-          <div class="order-card">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-              <strong>Заказ ${o.id}</strong>
-              <span class="pill-status">${o.status}</span>
-            </div>
-            <div style="color:var(--muted); font-size:0.8rem; margin-bottom:4px;">Дата: ${o.date} • ${o.address}</div>
-            <div style="margin-bottom:6px;">${o.items.join(", ")}</div>
-            <strong>Сумма: ${formatRub(o.total)}</strong>
-          </div>
-        `).join("");
-      }
+    async function loadProductsJson() {
+      try {
+        const res = await fetch("./products.json?v=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (Array.isArray(data) && data.length) {
+          PRODUCTS = data.filter(item => item && item.title && item.inStock !== false);
+          renderPopular();
+          renderCategories();
+          renderCatalog();
+        }
+      } catch (_) {}
     }
 
     document.getElementById("openDrawerBtn").addEventListener("click", openDrawer);
@@ -2001,9 +1497,7 @@
       const m = document.getElementById("mobileSearch");
       if (d && d.value !== val) d.value = val;
       if (m && m.value !== val) m.value = val;
-      if (val.trim()) {
-        switchTab("catalog");
-      }
+      if (val.trim()) switchTab("catalog");
       renderCatalog();
     }
 
@@ -2011,11 +1505,18 @@
     document.getElementById("mobileSearch").addEventListener("input", e => syncSearchInputs(e.target.value));
 
     initWaLinks();
+    initMessengerLinks();
     renderPopular();
     renderCategories();
     renderCatalog();
     updateCartUI();
-    renderProfile();
+    loadProductsJson();
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>

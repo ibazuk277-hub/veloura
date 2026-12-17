@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VELOURA — Админ-панель каталога</title>
+  <style>
+    :root {
+      --bg: #12101a;
+      --bg-elevated: #191524;
+      --card: #1e192c;
+      --text: #f5f3fa;
+      --muted: #a69eb8;
+      --border: rgba(255, 255, 255, 0.1);
+      --grad: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding: 20px 16px 64px;
+    }
+
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+    a { color: #f472b6; text-decoration: none; }
+
+    .wrap { max-width: 1020px; margin: 0 auto; }
+
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: 0.06em; }
+    .badge {
+      width: 34px; height: 34px; border-radius: 10px; background: var(--grad);
+      display: grid; place-items: center; font-weight: 900; color: #fff;
+    }
+
+    .grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    @media (min-width: 860px) { .grid { grid-template-columns: 1.05fr 1fr; } }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .card h2 { font-size: 1.08rem; margin-bottom: 12px; }
+    .hint { font-size: 0.82rem; color: var(--muted); margin-bottom: 12px; }
+
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 11px; }
+    .field label { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+
+    .field input, .field select, .field textarea {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      outline: none;
+      width: 100%;
+    }
+
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .btn-grad {
+      background: var(--grad);
+      color: #fff;
+      font-weight: 700;
+      padding: 11px 16px;
+      border-radius: 11px;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-weight: 600;
+      padding: 10px 14px;
+      border-radius: 11px;
+      font-size: 0.86rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-del {
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+
+    .item-title { font-weight: 700; font-size: 0.92rem; }
+    .item-meta { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+
+    .status {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      font-size: 0.84rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      display: none;
+    }
+
+    .status.show { display: block; }
+    .status.ok { border-color: rgba(34, 197, 94, 0.5); color: #86efac; }
+    .status.err { border-color: rgba(239, 68, 68, 0.5); color: #fca5a5; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">
+        <span class="badge">V</span>
+        <span>VELOURA • АДМИН-ПАНЕЛЬ</span>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a class="btn-ghost" href="./index.html">← Открыть магазин</a>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div>
+        <div class="card">
+          <h2>1. Подключение к репозиторию GitHub</h2>
+          <p class="hint">
+            Заполни один раз в браузере (сохранится локально на этом устройстве): админка будет обновлять файл <code>products.json</code> прямо в твоём репозитории.
+          </p>
+          <div class="row-2">
+            <div class="field">
+              <label for="ghOwner">Владелец (логин GitHub)</label>
+              <input type="text" id="ghOwner" placeholder="например, ibazuk277-hub" />
+            </div>
+            <div class="field">
+              <label for="ghRepo">Репозиторий</label>
+              <input type="text" id="ghRepo" placeholder="veloura" />
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="ghBranch">Ветка</label>
+              <input type="text" id="ghBranch" value="main" />
+            </div>
+            <div class="field">
+              <label for="ghPath">Путь к файлу</label>
+              <input type="text" id="ghPath" value="products.json" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="ghToken">GitHub Personal Access Token (с доступом Contents: Read & Write)</label>
+            <input type="password" id="ghToken" placeholder="ghp_..." />
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn-ghost" type="button" onclick="saveGhConfig()">Сохранить настройки</button>
+            <button class="btn-ghost" type="button" onclick="loadFromGitHub()">Загрузить товары из GitHub</button>
+          </div>
+          <div class="status" id="ghStatus"></div>
+        </div>
+
+        <div class="card">
+          <h2 id="formHeading">2. Добавить позицию одежды / обуви</h2>
+          <form id="productForm" onsubmit="handleSaveProduct(event)">
+            <input type="hidden" id="editId" />
+            <div class="field">
+              <label for="pTitle">Название товара</label>
+              <input type="text" id="pTitle" placeholder="Например, Худи оверсайз Velvet Night" required />
+            </div>
+            <div class="row-2">
+              <div class="field">
+                <label for="pCategory">Категория</label>
+                <select id="pCategory">
+                  <option value="Худи и свитшоты">Худи и свитшоты</option>
+                  <option value="Верхняя одежда">Верхняя одежда</option>
+                  <option value="Платья и костюмы">Платья и костюмы</option>
+                  <option value="Брюки и джинсы">Брюки и джинсы</option>
+                  <option value="Обувь">Обувь</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="pStock">Наличие</label>
+                <select id="pStock">
+                  <option value="true">В наличии</option>
+                  <option value="false">Скрыть с витрины</option>
+                </select>
+              </div>
+            </div>
+            <div class="row-2">
+              <div class="field">
+                <label for="pPrice">Цена (₽)</label>
+                <input type="number" id="pPrice" min="1" step="1" placeholder="2490" required />
+              </div>
+              <div class="field">
+                <label for="pOldPrice">Старая цена (₽, необязательно)</label>
+                <input type="number" id="pOldPrice" min="0" step="1" placeholder="3490" />
+              </div>
+            </div>
+            <div class="row-2">
+              <div class="field">
+                <label for="pSizes">Размеры (через запятую)</label>
+                <input type="text" id="pSizes" value="S, M, L, XL" required />
+              </div>
+              <div class="field">
+                <label for="pBadge">Метка (бейдж)</label>
+                <input type="text" id="pBadge" placeholder="ХИТ / NEW / -20%" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="pImage">Прямая ссылка на фото (необязательно)</label>
+              <input type="url" id="pImage" placeholder="https://..." />
+            </div>
+            <div class="field">
+              <label for="pDesc">Описание</label>
+              <textarea id="pDesc" rows="2" placeholder="Материал, посадка, особенности модели..."></textarea>
+            </div>
+
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn-grad" type="submit" id="submitBtn">Сохранить в список</button>
+              <button class="btn-ghost" type="button" onclick="resetForm()">Очистить форму</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <h2>3. Товары в каталоге (<span id="itemsCount">0</span>)</h2>
+          <p class="hint">
+            Нажми «Опубликовать на сайт», чтобы записать текущий список в <code>products.json</code> на GitHub Pages.
+          </p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+            <button class="btn-grad" type="button" onclick="publishToGitHub()">Опубликовать на сайт</button>
+            <button class="btn-ghost" type="button" onclick="downloadJson()">Скачать products.json</button>
+          </div>
+          <div id="adminList"></div>
+          <div class="status" id="pubStatus"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY_CFG = "veloura_gh_cfg";
+    const STORAGE_KEY_ITEMS = "veloura_admin_items";
+
+    let items = [];
+
+    function setStatus(id, msg, type) {
+      const el = document.getElementById(id);
+      el.textContent = msg;
+      el.className = "status show " + (type || "");
+    }
+
+    function getGhConfig() {
+      return {
+        owner: document.getElementById("ghOwner").value.trim(),
+        repo: document.getElementById("ghRepo").value.trim(),
+        branch: document.getElementById("ghBranch").value.trim() || "main",
+        path: document.getElementById("ghPath").value.trim() || "products.json",
+        token: document.getElementById("ghToken").value.trim()
+      };
+    }
+
+    function saveGhConfig() {
+      const cfg = getGhConfig();
+      localStorage.setItem(STORAGE_KEY_CFG, JSON.stringify(cfg));
+      setStatus("ghStatus", "Настройки GitHub сохранены в этом браузере.", "ok");
+    }
+
+    function loadGhConfig() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_CFG);
+        if (!raw) return;
+        const cfg = JSON.parse(raw);
+        if (cfg.owner) document.getElementById("ghOwner").value = cfg.owner;
+        if (cfg.repo) document.getElementById("ghRepo").value = cfg.repo;
+        if (cfg.branch) document.getElementById("ghBranch").value = cfg.branch;
+        if (cfg.path) document.getElementById("ghPath").value = cfg.path;
+        if (cfg.token) document.getElementById("ghToken").value = cfg.token;
+      } catch (_) {}
+    }
+
+    function saveLocalItems() {
+      localStorage.setItem(STORAGE_KEY_ITEMS, JSON.stringify(items));
+    }
+
+    async function initialLoadItems() {
+      try {
+        const localRaw = localStorage.getItem(STORAGE_KEY_ITEMS);
+        if (localRaw) {
+          const parsed = JSON.parse(localRaw);
+          if (Array.isArray(parsed) && parsed.length) {
+            items = parsed;
+            renderAdminList();
+            return;
+          }
+        }
+        const res = await fetch("./products.json?v=" + Date.now(), { cache: "no-store" });
+        if (res.ok) {
+          items = await res.json();
+          saveLocalItems();
+        }
+      } catch (_) {}
+      renderAdminList();
+    }
+
+    function renderAdminList() {
+      document.getElementById("itemsCount").textContent = items.length;
+      const box = document.getElementById("adminList");
+      if (!items.length) {
+        box.innerHTML = `<p class="hint">Список пуст. Добавьте товар с помощью формы слева.</p>`;
+        return;
+      }
+
+      box.innerHTML = items.map((p, idx) => `
+        <div class="item-row">
+          <div>
+            <div class="item-title">${p.title}</div>
+            <div class="item-meta">
+              ${p.category} • <strong>${Number(p.price).toLocaleString("ru-RU")} ₽</strong>
+              ${p.oldPrice ? `<s>${Number(p.oldPrice).toLocaleString("ru-RU")} ₽</s>` : ""}
+              • Размеры: ${(p.sizes || []).join(", ")}
+              • ${p.inStock === false ? "Скрыт" : "В наличии"}
+            </div>
+          </div>
+          <div style="display:flex; gap:6px; flex-shrink:0;">
+            <button class="btn-ghost" style="padding:6px 10px; font-size:0.78rem;" type="button" onclick="editItem(${idx})">Изменить</button>
+            <button class="btn-del" type="button" onclick="deleteItem(${idx})">Удалить</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function editItem(idx) {
+      const p = items[idx];
+      if (!p) return;
+      document.getElementById("editId").value = idx;
+      document.getElementById("pTitle").value = p.title || "";
+      document.getElementById("pCategory").value = p.category || "Худи и свитшоты";
+      document.getElementById("pStock").value = p.inStock === false ? "false" : "true";
+      document.getElementById("pPrice").value = p.price || "";
+      document.getElementById("pOldPrice").value = p.oldPrice || "";
+      document.getElementById("pSizes").value = (p.sizes || []).join(", ");
+      document.getElementById("pBadge").value = p.badge || "";
+      document.getElementById("pImage").value = p.image || "";
+      document.getElementById("pDesc").value = p.description || "";
+      document.getElementById("formHeading").textContent = "2. Редактирование позиции";
+      document.getElementById("submitBtn").textContent = "Обновить в списке";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function deleteItem(idx) {
+      items.splice(idx, 1);
+      saveLocalItems();
+      renderAdminList();
+    }
+
+    function resetForm() {
+      document.getElementById("productForm").reset();
+      document.getElementById("editId").value = "";
+      document.getElementById("pSizes").value = "S, M, L, XL";
+      document.getElementById("pStock").value = "true";
+      document.getElementById("formHeading").textContent = "2. Добавить позицию одежды / обуви";
+      document.getElementById("submitBtn").textContent = "Сохранить в список";
+    }
+
+    function handleSaveProduct(e) {
+      e.preventDefault();
+      const editIdx = document.getElementById("editId").value;
+      const title = document.getElementById("pTitle").value.trim();
+      const category = document.getElementById("pCategory").value;
+      const inStock = document.getElementById("pStock").value === "true";
+      const price = Number(document.getElementById("pPrice").value) || 0;
+      const oldPrice = Number(document.getElementById("pOldPrice").value) || 0;
+      const sizes = document.getElementById("pSizes").value
+        .split(/[,;/]/)
+        .map(s => s.trim())
+        .filter(Boolean);
+      const badge = document.getElementById("pBadge").value.trim() ||
+        (oldPrice > price ? `-${Math.round(((oldPrice - price) / oldPrice) * 100)}%` : "NEW");
+      const image = document.getElementById("pImage").value.trim();
+      const description = document.getElementById("pDesc").value.trim();
+
+      const grads = [
+        "linear-gradient(135deg, #581c87, #be185d)",
+        "linear-gradient(135deg, #312e81, #701a75)",
+        "linear-gradient(135deg, #831843, #6b21a8)",
+        "linear-gradient(135deg, #1e1b4b, #9d174d)"
+      ];
+
+      const obj = {
+        id: editIdx !== "" && items[Number(editIdx)] ? items[Number(editIdx)].id : Date.now(),
+        title,
+        category,
+        price,
+        oldPrice: oldPrice > price ? oldPrice : 0,
+        badge,
+        emoji: category.toLowerCase().includes("обув") ? "👟" : "🧥",
+        grad: grads[items.length % grads.length],
+        sizes: sizes.length ? sizes : ["Единый размер"],
+        inStock,
+        description,
+        image
+      };
+
+      if (editIdx !== "") {
+        items[Number(editIdx)] = obj;
+      } else {
+        items.unshift(obj);
+      }
+
+      saveLocalItems();
+      renderAdminList();
+      resetForm();
+      setStatus("pubStatus", "Товар сохранён в списке. Нажми «Опубликовать на сайт» для обновления каталога.", "ok");
+    }
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    }
+
+    function base64ToUtf8(b64) {
+      const bin = atob(b64.replace(/\s/g, ""));
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder().decode(bytes);
+    }
+
+    async function loadFromGitHub() {
+      const cfg = getGhConfig();
+      if (!cfg.owner || !cfg.repo) {
+        setStatus("ghStatus", "Укажи логин владельца и название репозитория.", "err");
+        return;
+      }
+      const url = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${encodeURIComponent(cfg.path)}?ref=${encodeURIComponent(cfg.branch)}`;
+      const headers = { "Accept": "application/vnd.github+json" };
+      if (cfg.token) headers["Authorization"] = `Bearer ${cfg.token}`;
+
+      try {
+        const res = await fetch(url, { headers });
+        if (!res.ok) {
+          setStatus("ghStatus", `Не удалось прочитать файл с GitHub (код ${res.status}). Проверь репозиторий и путь.`, "err");
+          return;
+        }
+        const data = await res.json();
+        const decoded = base64ToUtf8(data.content || "");
+        const parsed = JSON.parse(decoded);
+        if (Array.isArray(parsed)) {
+          items = parsed;
+          saveLocalItems();
+          renderAdminList();
+          setStatus("ghStatus", `Загружено позиций с GitHub: ${items.length}.`, "ok");
+        }
+      } catch (err) {
+        setStatus("ghStatus", "Ошибка сети или разбора JSON при загрузке с GitHub.", "err");
+      }
+    }
+
+    async function publishToGitHub() {
+      const cfg = getGhConfig();
+      if (!cfg.owner || !cfg.repo || !cfg.token) {
+        setStatus("pubStatus", "Заполни логин, репозиторий и токен GitHub в блоке 1.", "err");
+        return;
+      }
+      const apiBase = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${encodeURIComponent(cfg.path)}`;
+      const headers = {
+        "Accept": "application/vnd.github+json",
+        "Authorization": `Bearer ${cfg.token}`,
+        "Content-Type": "application/json"
+      };
+
+      try {
+        let sha = "";
+        const getRes = await fetch(`${apiBase}?ref=${encodeURIComponent(cfg.branch)}`, { headers });
+        if (getRes.ok) {
+          const existing = await getRes.json();
+          sha = existing.sha || "";
+        }
+
+        const contentB64 = utf8ToBase64(JSON.stringify(items, null, 2));
+        const body = {
+          message: "Update VELOURA catalog from admin panel",
+          content: contentB64,
+          branch: cfg.branch
+        };
+        if (sha) body.sha = sha;
+
+        const putRes = await fetch(apiBase, {
+          method: "PUT",
+          headers,
+          body: JSON.stringify(body)
+        });
+
+        if (!putRes.ok) {
+          setStatus("pubStatus", `Ошибка публикации на GitHub (код ${putRes.status}). Проверь права токена.`, "err");
+          return;
+        }
+        setStatus("pubStatus", "Опубликовано! GitHub Pages обновит сайт в течение 1–2 минут.", "ok");
+      } catch (_) {
+        setStatus("pubStatus", "Не удалось отправить обновление на GitHub.", "err");
+      }
+    }
+
+    function downloadJson() {
+      const blob = new Blob([JSON.stringify(items, null, 2)], { type: "application/json;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "products.json";
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    loadGhConfig();
+    initialLoadItems();
+  </script>
+</body>
+</html>
